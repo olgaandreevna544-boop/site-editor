@@ -7,7 +7,9 @@
 
 ## Скачать APK
 
-[SiteEditorBrowser-1.0.0.apk](site-editor-mobile/dist/SiteEditorBrowser-1.0.0.apk)
+[Скачать SiteEditorBrowser-1.0.0.apk](https://github.com/olgaandreevna544-boop/site-editor/releases/download/v1.0.0/SiteEditorBrowser-1.0.0.apk)
+
+Все версии: [Releases](https://github.com/olgaandreevna544-boop/site-editor/releases).
 
 ## Установка расширения
 
