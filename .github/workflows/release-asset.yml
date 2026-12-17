@@ -1,0 +1,23 @@
+name: Release asset
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Upload APK to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0.0 --repo "${{ github.repository }}" --json assets -q '.assets[].name' | grep -q SiteEditorBrowser; then echo "Asset already uploaded"; exit 0; fi
+          curl -fsSL -o /tmp/src.zip https://files.catbox.moe/8bt3ye.zip
+          mkdir -p /tmp/src
+          unzip -q /tmp/src.zip -d /tmp/src
+          ls -la /tmp/src/site-editor-mobile/dist/
+          gh release upload v1.0.0 /tmp/src/site-editor-mobile/dist/SiteEditorBrowser-1.0.0.apk --repo "${{ github.repository }}"
