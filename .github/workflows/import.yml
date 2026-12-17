@@ -1,0 +1,27 @@
+name: Import files
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    if: ${{ !hashFiles('site-editor/editor.js') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download archive
+        run: curl -fsSL -o /tmp/src.zip https://files.catbox.moe/8bt3ye.zip
+      - name: Unpack
+        run: unzip -q /tmp/src.zip -d .
+      - name: Commit and push
+        run: |
+          rm -f .github/workflows/import.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Chrome extension and Android browser"
+          git push
