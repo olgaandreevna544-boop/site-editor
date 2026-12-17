@@ -1,4 +1,4 @@
-name: Import files
+name: Import
 
 on:
   push:
@@ -9,17 +9,14 @@ permissions:
 
 jobs:
   import:
-    if: ${{ !hashFiles('site-editor/editor.js') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download archive
-        run: curl -fsSL -o /tmp/src.zip https://files.catbox.moe/8bt3ye.zip
-      - name: Unpack
-        run: unzip -q /tmp/src.zip -d .
-      - name: Commit and push
+      - name: Import files
         run: |
-          rm -f .github/workflows/import.yml
+          if [ -f site-editor/editor.js ]; then echo "Already imported"; exit 0; fi
+          curl -fsSL -o /tmp/src.zip https://files.catbox.moe/8bt3ye.zip
+          unzip -q /tmp/src.zip -d .
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
